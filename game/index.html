@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUSKROOT — survive Hollowmere</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #0c1410;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #stage { position: relative; width: 1280px; height: 720px; }
+  canvas {
+    display: block; width: 1280px; height: 720px;
+    background: #16241c; cursor: crosshair;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+  }
+  #hint {
+    position: absolute; left: 0; right: 0; bottom: -28px;
+    color: #7d8f7a; font-size: 13px; text-align: center;
+    font-family: system-ui, sans-serif; letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hint">WASD move &nbsp;·&nbsp; mouse aim, click swing &nbsp;·&nbsp; E gather &nbsp;·&nbsp; Q build &nbsp;·&nbsp; F eat &nbsp;·&nbsp; R roast &nbsp;·&nbsp; Esc pause</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
