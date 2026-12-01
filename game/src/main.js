@@ -224,6 +224,11 @@ function render(state) {
   if (state.beacon.lit) {
     lights.push({ x: screenX(state, state.world.beaconSite.x), y: screenY(state, state.world.beaconSite.y), r: 430 });
   }
+  // A shelter's lantern: a second pool of warm light at night, so the
+  // night frame has depth instead of one fire in a black void.
+  for (const s of state.shelters) {
+    lights.push({ x: screenX(state, s.x), y: screenY(state, s.y), r: 200 });
+  }
   drawDarkness(ctx, state, lights);
   // Emissive things read through the dark: axe sparks, embers, wolf eyes.
   drawParticles(ctx, state);

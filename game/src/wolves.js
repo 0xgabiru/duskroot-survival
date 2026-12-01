@@ -182,6 +182,25 @@ export function drawWolves(ctx, state, time) {
     ctx.beginPath();
     ctx.ellipse(hx + dir * 11 * z, hy + 3 * z, 8 * z, 5 * z, 0, 0, Math.PI * 2);
     ctx.fill();
+    // A fresh axe hit: a bright slash across the body and an impact star,
+    // so the hit reads even before the spark burst settles.
+    if (w.struck) {
+      ctx.strokeStyle = 'rgba(255,240,200,0.95)';
+      ctx.lineWidth = 4 * z;
+      ctx.beginPath();
+      ctx.moveTo(sx - 26 * z, sy - 26 * z);
+      ctx.lineTo(sx + 26 * z, sy + 8 * z);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 2.5 * z;
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(sx + Math.cos(a) * 10 * z, sy - 8 * z + Math.sin(a) * 10 * z);
+        ctx.lineTo(sx + Math.cos(a) * 22 * z, sy - 8 * z + Math.sin(a) * 22 * z);
+        ctx.stroke();
+      }
+    }
     // Eyes are drawn separately, after the darkness (see drawWolfEyes):
     // a wolf's burning amber eyes are the thing you see first in the dark.
     if (w.hp < WOLF_HP) {
@@ -193,22 +212,40 @@ export function drawWolves(ctx, state, time) {
   }
 }
 
-// Glowing eyes, drawn AFTER the darkness overlay: at night the wolves are
-// invisible except for the two amber dots ringing the firelight.
+// Glowing eyes AND a rim-lit silhouette, drawn AFTER the darkness
+// overlay: at night the wolves are invisible except for the two amber
+// dots ringing the firelight — v2 adds the body outline, so the threat
+// reads as a wolf, not as two dots in a black void.
 export function drawWolfEyes(ctx, state, time) {
   for (const w of state.wolves) {
     const sx = screenX(state, w.x), sy = screenY(state, w.y);
     const z = state.camera.zoom;
     const dir = Math.cos(w.facing) >= 0 ? 1 : -1;
     const hx = sx + dir * 30 * z, hy = sy - 10 * z;
+    // Rim-light: the shadow body reads as a silhouette against the dark.
+    ctx.fillStyle = 'rgba(35,35,58,0.6)';
+    ctx.beginPath();
+    ctx.ellipse(sx, sy, 32 * z, 15 * z, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(150,110,255,0.75)';
+    ctx.lineWidth = 2.5 * z;
+    ctx.beginPath();
+    ctx.ellipse(sx, sy, 32 * z, 15 * z, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(hx, hy, 13 * z, 0, Math.PI * 2);
+    ctx.stroke();
+    // Two burning eyes, not one dot: the pair is what reads as a wolf.
     const eyeGlow = 0.75 + Math.sin(time * 3 + w.phase) * 0.25;
-    ctx.fillStyle = `rgba(255,179,71,${0.3 * eyeGlow})`;
-    ctx.beginPath();
-    ctx.arc(hx + dir * 4 * z, hy - 3 * z, 8 * z, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#ffb347';
-    ctx.beginPath();
-    ctx.arc(hx + dir * 4 * z, hy - 3 * z, 2.8 * z, 0, Math.PI * 2);
-    ctx.fill();
+    for (const [ex, ey] of [[hx + dir * 5 * z, hy - 5 * z], [hx + dir * 5 * z, hy + 2 * z]]) {
+      ctx.fillStyle = `rgba(255,179,71,${0.35 * eyeGlow})`;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 10 * z, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffb347';
+      ctx.beginPath();
+      ctx.arc(ex, ey, 4 * z, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 }

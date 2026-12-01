@@ -255,6 +255,6 @@ export function drawHud(ctx, state) {
   ctx.textAlign = 'left';
   ctx.fillText('DUSKROOT — Hollowmere', 18, VIEW_H - 14);
   ctx.textAlign = 'right';
-  ctx.fillText(state.phase === 'night' ? 'Night — stay in the light' : 'Day — gather while you can', VIEW_W - 18, VIEW_H - 14);
+  ctx.fillText(state.phase === 'night' ? 'Night — stay lit' : 'Day — gather', VIEW_W - 18, VIEW_H - 14);
   ctx.textAlign = 'left';
 }
